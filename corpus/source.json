@@ -1,0 +1,25 @@
+{
+  "dataset": "HuggingFaceFW/fineweb-edu",
+  "revision": "87f09149ef4734204d70ed1d046ddc9ca3f2b8f9",
+  "config": "sample-10BT",
+  "split": "train",
+  "pattern": "sample/10BT/*",
+  "metadata_via": "https://hf-mirror.com/api/datasets/HuggingFaceFW/fineweb-edu/revision/87f09149ef4734204d70ed1d046ddc9ca3f2b8f9",
+  "first_file_via": "https://hf-mirror.com/api/datasets/HuggingFaceFW/fineweb-edu/tree/87f09149ef4734204d70ed1d046ddc9ca3f2b8f9/sample/10BT?limit=1",
+  "first_file": {
+    "type": "file",
+    "oid": "2df63e03a865d1045dcb477fcdd68635faf226ef",
+    "size": 2152819114,
+    "lfs": {"oid": "b1ba7b2ce4cb5ea6ef42dca40263eabb85f37700d01693a68e9b30a31d78e871", "size": 2152819114, "pointerSize": 135},
+    "xetHash": "75e3d0530e0153b1260904449807a6aca765eb899b669cf3d1da290e52eedae8",
+    "path": "sample/10BT/000_00000.parquet"
+  },
+  "mirror_tree": "https://www.modelscope.cn/api/v1/datasets/25346/repo/tree?Revision=d04043ccea884612098cf2f2cc30239779dd5f5e&Root=sample%2F10BT&PageNumber=1&PageSize=1",
+  "mirror_file": {
+    "Path": "sample/10BT/000_00000.parquet",
+    "Revision": "d04043ccea884612098cf2f2cc30239779dd5f5e",
+    "Size": 2152819114,
+    "Sha256": "b1ba7b2ce4cb5ea6ef42dca40263eabb85f37700d01693a68e9b30a31d78e871"
+  },
+  "url": "https://www.modelscope.cn/datasets/HuggingFaceFW/fineweb-edu/resolve/d04043ccea884612098cf2f2cc30239779dd5f5e/sample/10BT/000_00000.parquet"
+}

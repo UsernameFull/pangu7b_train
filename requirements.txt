@@ -1,0 +1,11 @@
+einops==0.8.2
+hf-xet==1.8.2
+huggingface_hub==0.36.2
+packaging==26.4
+pyarrow==26.0.1
+regex==2026.12.19
+safetensors==0.8.0
+sentencepiece==0.2.3
+tokenizers==0.21.4
+tqdm==4.70.2
+transformers==4.53.2
