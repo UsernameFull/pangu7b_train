@@ -11,6 +11,7 @@ class Partition:
         self.rank = dist.get_rank()
         self.groups = []
         self.master = []
+        self.replicas = {}
         params, size = [], 0
         for param in model.parameters():
             if not param.requires_grad or param.dtype != torch.bfloat16 or param.numel() % self.world:
@@ -98,8 +99,16 @@ class Partition:
     @torch.no_grad()
     def _add(self, params):
         self.groups.append(params)
-        flat = torch.cat([p.view(-1) for p in params])
-        self.master.append(torch.nn.Parameter(flat.chunk(self.world)[self.rank].float()))
+        if len(params) == 1:
+            flat = params[0].detach().view(-1)
+        else:
+            flat = torch.cat([p.view(-1) for p in params])
+            # Bind disjoint slices once, before the first forward or gradient hook.
+            for p, view in zip(params, flat.split([p.numel() for p in params]), strict=True):
+                p.set_(view.view_as(p))
+        master = torch.nn.Parameter(flat.chunk(self.world)[self.rank].float())
+        self.master.append(master)
+        self.replicas[master] = flat
 
     @torch.no_grad()
     def synchronize(self):
@@ -107,10 +116,7 @@ class Partition:
             self._gather(params, master)
 
     def _gather(self, params, master):
-        flat = torch.empty(master.numel() * self.world, dtype=torch.bfloat16, device=master.device)
-        dist.all_gather_into_tensor(flat, master.bfloat16())
-        for param, data in zip(params, flat.split([p.numel() for p in params]), strict=True):
-            param.copy_(data.view_as(param))
+        dist.all_gather_into_tensor(self.replicas[master], master.bfloat16())
 
     @torch.no_grad()
     def update(self, audit: bool):
