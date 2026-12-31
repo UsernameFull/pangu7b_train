@@ -1,5 +1,9 @@
 # pangu7b_train
 
+## MXFP4 训练分支
+
+本分支的 [rotfull 训练代码与启动说明](mxfp4/) 对应八卡千步作业，原始记录第 5–10 步的 BF16 等效 MFU 为 **156.20%**。请使用 `mxfp4/launch.py` 启动。以下根目录脚本和历史指标适用于原 BF16 实现。
+
 在单机 8 张 Ascend NPU 上运行 openPangu-Embedded-7B 全参数训练、断点重启校验和吞吐基准。使用 PyTorch、torch_npu 和 HCCL，不依赖外部实验调度器，不包含自定义算子、模型权重或训练语料。
 
 ## 版本选择
